@@ -12,9 +12,7 @@ public abstract class BasePage {
     protected WebDriver driver;
     protected WebDriverWait wait;
 
-    private static final By COOKIE_DECLINE_BUTTON = By.cssSelector(
-            "button[class*='decline'], a[aria-label='decline']"
-    );
+    private static final By COOKIE_ACCEPT_BUTTON = By.cssSelector("#wt-cli-accept-all-btn");
 
     public BasePage(WebDriver driver) {
         this.driver = driver;
@@ -64,10 +62,10 @@ public abstract class BasePage {
         try {
             WebElement element = findElement(locator);
             ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", element
+                    "arguments[0].scrollIntoView({behavior: 'instant', block: 'center'});", element
             );
             // Scroll animasyonunun ve fade-in'in tamamlanmasını bekle
-            Thread.sleep(1000);
+            Thread.sleep(1500);
             return element.isDisplayed();
         } catch (Exception e) {
             return false;
@@ -95,11 +93,11 @@ public abstract class BasePage {
         driver.switchTo().window(windows.get(windows.size() - 1));
     }
 
-    public void acceptOrDeclineCookies() {
+    public void acceptCookies() {
         try {
-            WebElement declineBtn = new WebDriverWait(driver, Duration.ofSeconds(5))
-                    .until(ExpectedConditions.elementToBeClickable(COOKIE_DECLINE_BUTTON));
-            declineBtn.click();
+            WebElement acceptBtn = new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.elementToBeClickable(COOKIE_ACCEPT_BUTTON));
+            acceptBtn.click();
         } catch (Exception e) {
             // Cookie banner yok veya zaten kapatılmış
         }

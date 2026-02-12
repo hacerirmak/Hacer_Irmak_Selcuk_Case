@@ -29,7 +29,7 @@ public class HomePage extends BasePage {
     public HomePage open() {
         navigateTo(URL);
         waitForPageLoad();
-        acceptOrDeclineCookies();
+        acceptCookies();
         return this;
     }
 

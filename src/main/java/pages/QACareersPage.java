@@ -23,7 +23,7 @@ public class QACareersPage extends BasePage {
     public QACareersPage open() {
         navigateTo(URL);
         waitForPageLoad();
-        acceptOrDeclineCookies();
+        acceptCookies();
         return this;
     }
 

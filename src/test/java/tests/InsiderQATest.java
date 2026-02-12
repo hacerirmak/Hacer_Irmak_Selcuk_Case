@@ -13,7 +13,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class CaseTestSteps {
+class InsiderQATest {
 
     private WebDriver driver;
     private HomePage homePage;

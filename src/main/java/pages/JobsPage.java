@@ -34,7 +34,7 @@ public class JobsPage extends BasePage {
 
     public void waitForPageToLoad() {
         waitForPageLoad();
-        acceptOrDeclineCookies();
+        acceptCookies();
         findVisibleElement(LOCATION_DROPDOWN);
     }
 
@@ -76,10 +76,13 @@ public class JobsPage extends BasePage {
         List<Map<String, String>> jobs = new ArrayList<>();
 
         for (WebElement card : cards) {
+            ((JavascriptExecutor) driver).executeScript(
+                    "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", card
+            );
             Map<String, String> job = new HashMap<>();
-            job.put("position", card.findElement(JOB_TITLE).getText().trim());
-            job.put("department", card.findElement(JOB_DEPARTMENT).getText().trim());
-            job.put("location", card.findElement(JOB_LOCATION).getText().trim());
+            job.put("position", card.findElement(JOB_TITLE).getAttribute("textContent").trim());
+            job.put("department", card.findElement(JOB_DEPARTMENT).getAttribute("textContent").trim());
+            job.put("location", card.findElement(JOB_LOCATION).getAttribute("textContent").trim());
             jobs.add(job);
         }
         return jobs;
