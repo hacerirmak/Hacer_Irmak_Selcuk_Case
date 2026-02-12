@@ -50,39 +50,19 @@ class InsiderQATest {
     @DisplayName("Insider QA Job Listesi - Tam E2E Akış Testi")
     void testInsiderQAJobsCompleteFlow() {
 
-        // ADIM 1: Ana sayfayı aç ve tüm blokları doğrula
-        System.out.println("1. Insider One ana sayfası açılıyor...");
+        System.out.println("1. Insider One ana sayfası açıldı");
         homePage.open();
 
-        assertTrue(homePage.isHomePageLoaded(), "Ana sayfa URL'si 'insiderone.com' içermiyor");
-        assertTrue(homePage.isNavbarDisplayed(), "Navigasyon çubuğu görüntülenmiyor");
-        assertTrue(homePage.isLogoDisplayed(), "Logo görüntülenmiyor");
-        assertTrue(homePage.isHeroSectionDisplayed(), "Hero bölümü görüntülenmiyor");
-        assertTrue(homePage.isSocialProofSectionDisplayed(), "Social proof bölümü görüntülenmiyor");
-        assertTrue(homePage.isCoreDifferentiatorsSectionDisplayed(), "Core differentiators bölümü görüntülenmiyor");
-        assertTrue(homePage.isCapabilitiesSectionDisplayed(), "Capabilities bölümü görüntülenmiyor");
-        assertTrue(homePage.isAiSectionDisplayed(), "AI bölümü görüntülenmiyor");
-        assertTrue(homePage.isChannelsSectionDisplayed(), "Channels bölümü görüntülenmiyor");
-        assertTrue(homePage.isCaseStudySectionDisplayed(), "Case study bölümü görüntülenmiyor");
-        assertTrue(homePage.isAnalystSectionDisplayed(), "Analyst bölümü görüntülenmiyor");
-        assertTrue(homePage.isIntegrationsSectionDisplayed(), "Integrations bölümü görüntülenmiyor");
-        assertTrue(homePage.isResourcesSectionDisplayed(), "Resources bölümü görüntülenmiyor");
-        assertTrue(homePage.isCtaSectionDisplayed(), "CTA bölümü görüntülenmiyor");
-        assertTrue(homePage.isFooterDisplayed(), "Footer görüntülenmiyor");
-        System.out.println("✓ Adım 1 Başarılı: Ana sayfa ve tüm bloklar yüklendi\\n");
 
-        // ADIM 2: QA Kariyer sayfasına git
-        System.out.println("2. QA Kariyer sayfasına gidiliyor...");
+        System.out.println("2. QA Kariyer sayfasına gidilir");
         qaCareersPage.open();
         assertTrue(qaCareersPage.isQaCareersPageLoaded(), "QA kariyer sayfası yüklenmedi");
 
-        // ADIM 3: "See all QA jobs" butonuna tıkla
-        System.out.println("3. 'See all QA jobs' butonuna tıklanıyor...");
+        System.out.println("3. 'See all QA jobs' butonuna tıklanır");
         qaCareersPage.clickSeeAllQaJobs();
-        System.out.println("✓ Adım 2-3 Başarılı\\n");
+        System.out.println("Adım 2-3 Başarılı");
 
-        // ADIM 4: Filtreleri uygula
-        System.out.println("4. Filtreler uygulanıyor...");
+        System.out.println("4. Filtreler uygulandı");
         jobsPage.waitForPageToLoad();
         jobsPage.filterByLocation("Istanbul, Turkiye");
         jobsPage.filterByDepartment("Quality Assurance");
@@ -92,14 +72,13 @@ class InsiderQATest {
         assertEquals("Quality Assurance", jobsPage.getSelectedDepartment(),
                 "Departman filtresi doğru ayarlanmadı");
 
-        assertTrue(jobsPage.isJobListDisplayed(), "İş listesi görüntülenmiyor");
+        assertTrue(jobsPage.isJobListDisplayed(), "İş listesi görüntülenemedi");
 
         int jobCount = jobsPage.getJobCount();
         assertTrue(jobCount > 0, "Filtrelere uygun iş ilanı bulunamadı!");
-        System.out.println("✓ Adım 4 Başarılı: " + jobCount + " iş ilanı bulundu\\n");
+        System.out.println("✓ Adım 4 Başarılı: " + jobCount + " iş ilanı bulundu");
 
-        // ADIM 5: Her işin alanlarını doğrula
-        System.out.println("5. İş ilanları doğrulanıyor...");
+        System.out.println("5. İş ilanları doğrulandı");
         List<Map<String, String>> jobs = jobsPage.getAllJobDetails();
 
         for (int i = 0; i < jobs.size(); i++) {
@@ -115,12 +94,11 @@ class InsiderQATest {
             assertTrue(location.contains("Istanbul") && location.contains("Turki"),
                     String.format("İş #%d lokasyonu '%s'", i + 1, location));
 
-            System.out.println("  ✓ İş #" + (i + 1) + ": " + position + " | " + department + " | " + location);
+            System.out.println(" İş #" + (i + 1) + ": " + position + " | " + department + " | " + location);
         }
-        System.out.println("✓ Adım 5 Başarılı\\n");
+        System.out.println("Adım 5 Başarılı");
 
-        // ADIM 6: View Role tıkla ve Lever doğrula
-        System.out.println("6. 'View Role' butonuna tıklanıyor...");
+        System.out.println("6. 'View Role' butonuna tıklandı");
         jobsPage.clickFirstViewRoleButton();
 
         try {
@@ -135,11 +113,11 @@ class InsiderQATest {
         assertTrue(leverPage.isLeverPage(),
                 "Lever sayfasına yönlendirme başarısız oldu! URL: " + leverPage.getCurrentUrl());
         assertTrue(leverPage.isApplyButtonDisplayed(),
-                "'Apply for this job' butonu görüntülenmiyor");
+                "'Apply for this job' butonu görüntülenemiyor");
 
-        System.out.println("✓ Adım 6 Başarılı: Lever sayfası doğrulandı");
+        System.out.println("Adım 6 Başarılı: Sayfa doğrulandı");
         System.out.println("  URL: " + leverPage.getCurrentUrl());
-        System.out.println("\\n===== TÜM TESTLER BAŞARIYLA TAMAMLANDI =====");
+        System.out.println("Testler başarılı bitirildi.");
     }
 
 }

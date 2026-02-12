@@ -3,12 +3,8 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-/**
- * Lever iş başvuru sayfası (jobs.lever.co) Page Object.
- */
 public class LeverApplicationPage extends BasePage {
 
-    // --- Sayfa Elementleri ---
     private static final By APPLY_BUTTON = By.cssSelector("a.postings-btn[href*='/apply']");
     private static final By JOB_TITLE = By.cssSelector("div.posting-headline h2");
 

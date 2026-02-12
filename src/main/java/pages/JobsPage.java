@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 
 import java.util.ArrayList;
@@ -11,16 +12,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Open Positions / İş Listesi sayfası Page Object.
- */
 public class JobsPage extends BasePage {
 
-    // --- Filtre Elementleri ---
     private static final By LOCATION_DROPDOWN = By.cssSelector("select#filter-by-location");
     private static final By DEPARTMENT_DROPDOWN = By.cssSelector("select#filter-by-department");
-
-    // --- İş Kartı Elementleri ---
     private static final By JOB_LIST_CONTAINER = By.cssSelector("div#jobs-list");
     private static final By JOB_CARDS = By.cssSelector("div.position-list-item");
     private static final By JOB_TITLE = By.cssSelector("p.position-title");
@@ -41,11 +36,21 @@ public class JobsPage extends BasePage {
     public void filterByLocation(String location) {
         Select select = new Select(findVisibleElement(LOCATION_DROPDOWN));
         select.selectByVisibleText(location);
+        waitForJobListUpdate();
     }
 
     public void filterByDepartment(String department) {
         Select select = new Select(findVisibleElement(DEPARTMENT_DROPDOWN));
         select.selectByVisibleText(department);
+        waitForJobListUpdate();
+    }
+
+    private void waitForJobListUpdate() {
+        try {
+            Thread.sleep(3500);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     public String getSelectedLocation() {
@@ -66,39 +71,25 @@ public class JobsPage extends BasePage {
         return getJobCards().size();
     }
 
-    /**
-     * Görünür her iş kartından position, department ve location bilgilerini çeker.
-     *
-     * @return her biri "position", "department", "location" key'leri içeren Map listesi
-     */
     public List<Map<String, String>> getAllJobDetails() {
-        List<WebElement> cards = getJobCards();
+        int count = getJobCount();
         List<Map<String, String>> jobs = new ArrayList<>();
 
-        for (WebElement card : cards) {
-            ((JavascriptExecutor) driver).executeScript(
-                    "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", card
-            );
+        for (int i = 0; i < count; i++) {
+            WebElement card = findFreshCard(JOB_CARDS, i);
+
             Map<String, String> job = new HashMap<>();
-            job.put("position", card.findElement(JOB_TITLE).getAttribute("textContent").trim());
-            job.put("department", card.findElement(JOB_DEPARTMENT).getAttribute("textContent").trim());
-            job.put("location", card.findElement(JOB_LOCATION).getAttribute("textContent").trim());
+            job.put("position", findFreshElement(JOB_CARDS, i, JOB_TITLE).getAttribute("textContent").trim());
+            job.put("department", findFreshElement(JOB_CARDS, i, JOB_DEPARTMENT).getAttribute("textContent").trim());
+            job.put("location", findFreshElement(JOB_CARDS, i, JOB_LOCATION).getAttribute("textContent").trim());
             jobs.add(job);
         }
         return jobs;
     }
 
-    /**
-     * İlk iş kartındaki "View Role" butonuna tıklar.
-     */
     public void clickFirstViewRoleButton() {
-        List<WebElement> cards = getJobCards();
-        WebElement firstCard = cards.get(0);
-        WebElement viewRoleBtn = firstCard.findElement(VIEW_ROLE_BUTTON);
-
-        ((JavascriptExecutor) driver).executeScript(
-                "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", viewRoleBtn
-        );
+        WebElement viewRoleBtn = findFreshElement(JOB_CARDS, 0, VIEW_ROLE_BUTTON);
+        wait.until(ExpectedConditions.elementToBeClickable(viewRoleBtn));
         viewRoleBtn.click();
     }
 

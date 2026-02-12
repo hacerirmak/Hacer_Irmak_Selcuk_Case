@@ -81,10 +81,6 @@ public class HomePage extends BasePage {
         return isElementDisplayed(INTEGRATIONS_SECTION);
     }
 
-    /**
-     * Resources bölümü "fadeInUp-scroll" animasyonu kullanıyor.
-     * Sayfa scroll edilmeden opacity:0 kalır. Bu yüzden scroll ile kontrol edilir.
-     */
     public boolean isResourcesSectionDisplayed() {
         return isElementDisplayedWithScroll(RESOURCES_SECTION);
     }

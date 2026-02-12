@@ -53,18 +53,12 @@ public abstract class BasePage {
         }
     }
 
-    /**
-     * Scroll-tetiklemeli animasyonlu bölümler için:
-     * Önce elemana scroll eder, animasyonun tamamlanmasını bekler,
-     * sonra görünürlüğü kontrol eder.
-     */
     protected boolean isElementDisplayedWithScroll(By locator) {
         try {
             WebElement element = findElement(locator);
             ((JavascriptExecutor) driver).executeScript(
                     "arguments[0].scrollIntoView({behavior: 'instant', block: 'center'});", element
             );
-            // Scroll animasyonunun ve fade-in'in tamamlanmasını bekle
             Thread.sleep(1500);
             return element.isDisplayed();
         } catch (Exception e) {
@@ -78,6 +72,31 @@ public abstract class BasePage {
                 "arguments[0].scrollIntoView({behavior: 'smooth', block: 'center'});", element
         );
         return element;
+    }
+
+    protected WebElement findFreshElement(By parentLocator, int index, By childLocator) {
+        return new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> {
+            List<WebElement> parents = d.findElements(parentLocator);
+            if (index >= parents.size()) return null;
+            try {
+                return parents.get(index).findElement(childLocator);
+            } catch (StaleElementReferenceException e) {
+                return null;
+            }
+        });
+    }
+
+    protected WebElement findFreshCard(By parentLocator, int index) {
+        return new WebDriverWait(driver, Duration.ofSeconds(10)).until(d -> {
+            List<WebElement> parents = d.findElements(parentLocator);
+            if (index >= parents.size()) return null;
+            try {
+                parents.get(index).isEnabled();
+                return parents.get(index);
+            } catch (StaleElementReferenceException e) {
+                return null;
+            }
+        });
     }
 
     public String getCurrentUrl() {
@@ -99,7 +118,6 @@ public abstract class BasePage {
                     .until(ExpectedConditions.elementToBeClickable(COOKIE_ACCEPT_BUTTON));
             acceptBtn.click();
         } catch (Exception e) {
-            // Cookie banner yok veya zaten kapatılmış
         }
     }
 
